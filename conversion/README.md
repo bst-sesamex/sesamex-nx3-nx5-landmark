@@ -36,12 +36,12 @@ bstnnx_run --config configs/c1200/landmark_size56_c1200_56x56_rgb.yaml
 
 ## Variant examples
 
-- `size56` (C1200): [configs/c1200/landmark_size56_c1200_56x56_rgb.yaml](./configs/c1200/landmark_size56_c1200_56x56_rgb.yaml)
-- `size224` (C1200): [configs/c1200/landmark_size224_c1200_224x224_rgb.yaml](./configs/c1200/landmark_size224_c1200_224x224_rgb.yaml)
-- `size56` (A1000): [configs/a1000/landmark_size56_a1000_56x56_rgb.yaml](./configs/a1000/landmark_size56_a1000_56x56_rgb.yaml)
-- `size224` (A1000): [configs/a1000/landmark_size224_a1000_224x224_rgb.yaml](./configs/a1000/landmark_size224_a1000_224x224_rgb.yaml)
+- `size56` (NX-5000-D016-M): [configs/c1200/landmark_size56_c1200_56x56_rgb.yaml](./configs/c1200/landmark_size56_c1200_56x56_rgb.yaml)
+- `size224` (NX-5000-D016-M): [configs/c1200/landmark_size224_c1200_224x224_rgb.yaml](./configs/c1200/landmark_size224_c1200_224x224_rgb.yaml)
+- `size56` (NX-3000-D008-M): [configs/a1000/landmark_size56_a1000_56x56_rgb.yaml](./configs/a1000/landmark_size56_a1000_56x56_rgb.yaml)
+- `size224` (NX-3000-D008-M): [configs/a1000/landmark_size224_a1000_224x224_rgb.yaml](./configs/a1000/landmark_size224_a1000_224x224_rgb.yaml)
 
 ## Output protocol
 
-Normalized coordinates for 68 facial landmarks flattened as a 136-element vector `[x0, y0, x1, y1, ...]` in `[0, 1]` (`UINT8`, `dequant_scale = 0.00390625` on C1200 / `0.0078125` on A1000).
+Normalized coordinates for 68 facial landmarks flattened as a 136-element vector `[x0, y0, x1, y1, ...]` in `[0, 1]` (`UINT8`, `dequant_scale = 0.00390625` on NX-5000-D016-M / `0.0078125` on NX-3000-D008-M).
 See `runtime/cpp` (`landmark_postprocess`) and `runtime/python/pybsnn_demo.py` (`postprocess`) for the authoritative parsing.

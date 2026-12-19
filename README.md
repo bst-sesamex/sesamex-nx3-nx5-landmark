@@ -2,7 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # Face Landmark Detection (68-point)
 
-Deployment sample of face landmark detection for Black Sesame Aura / Kalos platforms:
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
+
+Deployment sample of face landmark detection:
 model conversion notes, model packages, Python & C++ runtimes, and evaluation references.
 
 ## Overview
@@ -16,7 +18,7 @@ Training-side code is NOT part of this repository (see `conversion/README.md`).
 
 Each package runs with random inputs and batch size 1. After one warm-up, a monotonic clock on the board measures only `bsnn_run` and `bsnn_wait`. Input copies, explicit memory synchronization and CPU pre- and post-processing are excluded. Each of three rounds averages N calls. The reported latency is the median of the three round means. Equivalent FPS is 1000 divided by latency in milliseconds.
 
-| Model | Packages | NX-3 A1000 (ms / equivalent FPS) | NX-5 C1200 (ms / equivalent FPS) |
+| Model | Packages | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `size224` | 1 | 0.840 / 1191.10 ([1](benchmarks/a1000/size224-a1000/performance.md)) | 0.562 / 1779.93 ([1](benchmarks/c1200/size224-c1200/performance.md)) |
 | `size56` | 1 | 0.514 / 1946.13 ([1](benchmarks/a1000/size56-a1000/performance.md)) | 0.356 / 2811.52 ([1](benchmarks/c1200/size56-c1200/performance.md)) |
@@ -46,7 +48,7 @@ The following demo measurements are separate references. Accuracy results are fr
 
 ## Quick start
 
-Copy the repository to the target board with its directory structure and executable permissions intact. Use A1000 for Kalos and C1200 for Aura. The board needs libbsnnrt 0.13.0. The Python examples also require PyBSNN for the installed image, NumPy and OpenCV. Run each example separately from the repository root on the board.
+Copy the repository to the target board with its directory structure and executable permissions intact. Use `a1000` for NX-3000-D008-M and `c1200` for NX-5000-D016-M. The board needs libbsnnrt 0.13.0. The Python examples also require PyBSNN for the installed image, NumPy and OpenCV. Run each example separately from the repository root on the board.
 
 ### Python
 

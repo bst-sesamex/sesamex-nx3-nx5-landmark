@@ -36,12 +36,12 @@ bstnnx_run --config configs/c1200/landmark_size56_c1200_56x56_rgb.yaml
 
 ## 各变体示例
 
-- `size56`（C1200）: [configs/c1200/landmark_size56_c1200_56x56_rgb.yaml](./configs/c1200/landmark_size56_c1200_56x56_rgb.yaml)
-- `size224`（C1200）: [configs/c1200/landmark_size224_c1200_224x224_rgb.yaml](./configs/c1200/landmark_size224_c1200_224x224_rgb.yaml)
-- `size56`（A1000）: [configs/a1000/landmark_size56_a1000_56x56_rgb.yaml](./configs/a1000/landmark_size56_a1000_56x56_rgb.yaml)
-- `size224`（A1000）: [configs/a1000/landmark_size224_a1000_224x224_rgb.yaml](./configs/a1000/landmark_size224_a1000_224x224_rgb.yaml)
+- `size56`（NX-5000-D016-M）: [configs/c1200/landmark_size56_c1200_56x56_rgb.yaml](./configs/c1200/landmark_size56_c1200_56x56_rgb.yaml)
+- `size224`（NX-5000-D016-M）: [configs/c1200/landmark_size224_c1200_224x224_rgb.yaml](./configs/c1200/landmark_size224_c1200_224x224_rgb.yaml)
+- `size56`（NX-3000-D008-M）: [configs/a1000/landmark_size56_a1000_56x56_rgb.yaml](./configs/a1000/landmark_size56_a1000_56x56_rgb.yaml)
+- `size224`（NX-3000-D008-M）: [configs/a1000/landmark_size224_a1000_224x224_rgb.yaml](./configs/a1000/landmark_size224_a1000_224x224_rgb.yaml)
 
 ## 输出协议
 
-68 个关键点的归一化坐标，扁平化为 136 维向量 `[x0, y0, x1, y1, ...]`（值域 `[0, 1]`，`UINT8`，C1200 上 `dequant_scale = 0.00390625`，A1000 上 `dequant_scale = 0.0078125`）。
+68 个关键点的归一化坐标，扁平化为 136 维向量 `[x0, y0, x1, y1, ...]`（值域 `[0, 1]`，`UINT8`，NX-5000-D016-M 上 `dequant_scale = 0.00390625`，NX-3000-D008-M 上 `dequant_scale = 0.0078125`）。
 runtime/cpp 的 `Landmark Result Summary` 与 runtime/python 的 `postprocess` 为权威解析实现。
